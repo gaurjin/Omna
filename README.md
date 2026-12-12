@@ -59,7 +59,7 @@ df.omna.pii_report()          # audit — find every leak, every column
 df.omna.mask_pii()            # redact — one line, full audit log
 df.omna.mask_pii(model=True)  # + on-device AI model for contextual PII
 # A six-layer engine: regex + checksum-validated IDs + 240 secret rules +
-# an on-device AI model — the SAME Rust engine as the Omna Mac app & extension.
+# an on-device AI model — the SAME Rust engine as Omna for Chrome.
 # Reversible [PERSON_1] tokens; secrets always irreversibly redacted. Local.
 # Benchmarked openly on Gretel (core-PII recall 0.84 with the model, up from
 # 0.69 on the prior engine): see docs/benchmark.md.
@@ -85,7 +85,7 @@ Dataset: [Gretel PII Masking Benchmark](https://huggingface.co/datasets/gretelai
 
 Most "PII for DataFrames" tools are a regex or a Presidio wrapper. Omna's
 masking is a **six-layer detection engine** (pure Rust, fully on-device) — the
-same engine that powers the Omna Mac app and browser extension:
+same engine that powers Omna for Chrome:
 
 - **L1 — patterns + checksum validators:** emails, SSNs, cards (Luhn), IBANs, and 30+ international IDs *verified*, not just pattern-matched
 - **L2 — secrets:** 240 rules (AWS keys, GitHub tokens, JWTs, private keys) with entropy checks
@@ -205,7 +205,7 @@ df.omna.embed("text")
 # → .omna/text.parquet
 ```
 
-Model: `nomic-ai/nomic-embed-text-v1.5` (768-dim, downloaded once on first use) — the same embedding model the Omna Mac app uses. Embed is a one-time cost.
+Model: `nomic-ai/nomic-embed-text-v1.5` (768-dim, downloaded once on first use). Embed is a one-time cost.
 
 | Hardware | 50k rows |
 |---|---|
@@ -287,8 +287,8 @@ Scans every string column. Returns hit rates, PII types, and confidence scores. 
 
 ```python
 clean = df.omna.mask_pii()
-# → Omna's own six-layer Rust engine (same kernel as the Mac app + browser
-#   extension): reversible [PERSON_1]-style tokens; credentials/secrets
+# → Omna's own six-layer Rust engine (same kernel as Omna for
+#   Chrome): reversible [PERSON_1]-style tokens; credentials/secrets
 #   always irreversibly [REDACTED:KIND]; checksum-validated IDs; 240 secret
 #   rules. No heavy Python ML dependencies.
 # → audit log saved to .omna/pii_audit.parquet automatically
@@ -296,7 +296,7 @@ clean = df.omna.mask_pii()
 clean = df.omna.mask_pii(model=True)
 # → adds L3, the on-device AI model, for contextual PII regex can't catch
 #   (bare prose names, addresses). Downloads the model (~809 MB) once.
-# Requires the omna_pii_mask wheel (built from omna-workspace); see CHANGELOG.md.
+# Needs omna[pii], which installs the omna-pii-mask engine.
 ```
 
 Detects: `PERSON` `EMAIL` `PHONE` `CREDIT_CARD` `US_SSN` `IP_ADDRESS` `IBAN` `MEDICAL_RECORD_NUMBER` `BANK_ACCOUNT`, 240 secret types, and 30+ international IDs — checksum-validated where applicable.
@@ -304,7 +304,7 @@ Detects: `PERSON` `EMAIL` `PHONE` `CREDIT_CARD` `US_SSN` `IP_ADDRESS` `IBAN` `ME
 ```python
 # Add the on-device AI layer (L3) for contextual PII regex can't catch —
 # bare names, addresses, medical context. Downloads the model once.
-clean = df.omna.mask_pii()              # L1+L2 (instant, deterministic)
+clean = df.omna.mask_pii(model=True)    # L1–L6, model-grade
 ```
 
 </details>
