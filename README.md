@@ -1,5 +1,8 @@
-# Omna
+> Want to contribute? Open issues and Mission Weekend are in
+> [omna-plugin](https://github.com/gaurjin/omna-plugin).
+> Start with its [CONTRIBUTING.md](https://github.com/gaurjin/omna-plugin/blob/main/CONTRIBUTING.md).
 
+# Omna
 [![PyPI](https://img.shields.io/pypi/v/omna)](https://pypi.org/project/omna/)
 [![Python](https://img.shields.io/pypi/pyversions/omna)](https://pypi.org/project/omna/)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/gaurjin/omna/blob/main/LICENSE)
